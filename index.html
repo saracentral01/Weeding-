@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3 Years Wedding Anniversary</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{height:100vh;background:#0b0614;overflow:hidden;color:#fff;cursor:pointer;}
+
+/* SLIDER */
+.slider{position:relative;width:100%;height:100vh;}
+.slide{position:absolute;width:100%;height:100%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.5s ease;}
+.slide.active{opacity:1;}
+
+/* OVERLAY */
+.overlay{position:absolute;bottom:0;width:100%;padding:30px;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);text-align:center;}
+.overlay h1{font-size:26px;color:#ffb6c1;}
+.overlay p{font-size:15px;}
+
+/* BUTTONS */
+.controls{position:absolute;top:15px;right:15px;z-index:5;}
+button{background:rgba(255,182,193,.25);border:none;color:#fff;padding:10px 16px;margin:6px;border-radius:30px;font-size:14px;cursor:pointer;}
+
+/* MESSAGE + DUA OVERLAY */
+.message-page{
+  position:fixed; inset:0;
+  background:rgba(0,0,0,0.7);
+  display:flex; justify-content:center; align-items:center;
+  padding:25px; overflow-y:auto; z-index:9999; display:none;
+}
+.message-box{
+  max-width:520px; background:rgba(255,255,255,.05); border-radius:22px; padding:30px; box-shadow:0 0 35px rgba(255,105,180,.25); text-align:center;
+}
+.message-box h2{color:#ff7eb9;margin-bottom:15px;}
+.message-box p{font-size:15px;line-height:1.7;opacity:.95;}
+.dua{margin-top:25px;padding:20px;border-radius:18px;background:rgba(0,0,0,.35);border:1px solid rgba(255,182,193,.25);}
+.dua .arabic{font-size:18px;line-height:1.9;color:#ffd6e8;font-family:"Traditional Arabic","Scheherazade",serif;}
+.dua .hausa{margin-top:12px;font-size:14px;color:#e6e6e6;}
+
+/* HEARTS */
+.heart{position:absolute;bottom:-20px;color:#ff5fa2;animation:floatUp linear infinite;opacity:.8;}
+@keyframes floatUp{to{transform:translateY(-120vh) scale(1.5);opacity:0;}}
+</style>
+</head>
+
+<body>
+
+<!-- SLIDER -->
+<div id="sliderPage" class="slider">
+  <div class="slide active" style="background-image:url('image1.jpg')"></div>
+  <div class="slide" style="background-image:url('image2.jpg')"></div>
+  <div class="slide" style="background-image:url('image3.png')"></div>
+  <div class="slide" style="background-image:url('image4.jpg')"></div>
+
+  <div class="overlay">
+    <h1>💖 Umar Garba & Umma-Hani Gambo 💖</h1>
+    <p>Celebrating 3 Years of Love & Togetherness</p>
+    <br>
+    <button onclick="openMessage(event)">💌 Anniversary Message & Duʿāʾ</button>
+  </div>
+
+  <div class="controls">
+    <button onclick="toggleMusic(event)">🎶</button>
+    <button onclick="toggleFullscreen(event)">⛶</button>
+  </div>
+</div>
+
+<!-- MESSAGE + DUA OVERLAY -->
+<div id="messagePage" class="message-page">
+  <div class="message-box">
+    <h2>Happy 3rd Wedding Anniversary 💍</h2>
+    <p>
+      Shekaru uku da suka wuce Allah Ya haɗa zukatanmu wuri guda.
+      Mun gode wa Allah bisa ƙauna, haƙuri, fahimta da albarkar da
+      Ya sanya a rayuwarmu.
+      <br><br>
+      Muna roƙon Allah Ya ƙara mana soyayya, zaman lafiya da
+      albarka a gidajenmu.
+    </p>
+
+    <!-- DUA -->
+    <div class="dua">
+      <div class="arabic">
+        اللَّهُمَّ أَلِّفْ بَيْنَ قُلُوبِنَا، وَبَارِكْ لَنَا فِي زَوَاجِنَا،
+        وَاجْعَلْ بُيُوتَنَا سَكِينَةً وَمَوَدَّةً وَرَحْمَةً،
+        وَارْزُقْنَا الذُّرِّيَّةَ الصَّالِحَةَ
+      </div>
+
+      <div class="hausa">
+        Ya Allah, Ka haɗa zukatanmu, Ka sanya albarka a auratayyar mu,
+        Ka cika gidajenmu da natsuwa, soyayya da rahama,
+        Ka kuma azurta mu da ‘ya’ya nagari.
+      </div>
+    </div>
+
+    <p style="margin-top:18px"><b>— Umar Garba & Umma-Hani Gambo</b></p>
+    <button onclick="closeMessage()">⬅ Back to Memories</button>
+  </div>
+</div>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="GANGAR SO.m4a" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+<footer>
+    <center>
+        Developer: Umar Garba
+    </center>
+</footer>
+<script>
+/* SLIDES */
+const slides = document.querySelectorAll('.slide');
+let i = 0;
+setInterval(()=>{
+  slides[i].classList.remove('active');
+  i = (i+1) % slides.length;
+  slides[i].classList.add('active');
+}, 4000);
+
+/* MUSIC */
+const music = document.getElementById('bgMusic');
+
+function playMusicIfPaused() {
+  if (music.paused) {
+    music.play().catch(err => console.log('Music blocked by browser, click 🎶 to play.'));
+  }
+}
+
+// Music toggle button
+function toggleMusic(e){
+  e.stopPropagation();
+  if(music.paused){
+    music.play().catch(err => console.log('User interaction required to play music'));
+  } else {
+    music.pause();
+  }
+}
+
+/* FULLSCREEN */
+function toggleFullscreen(e){
+  if(e) e.stopPropagation();
+  if(document.fullscreenElement){
+    document.exitFullscreen();
+  } else {
+    document.documentElement.requestFullscreen();
+  }
+}
+
+/* MESSAGE OVERLAY */
+const messagePage = document.getElementById('messagePage');
+function openMessage(e){
+  e.stopPropagation();
+  messagePage.style.display = 'flex';
+  playMusicIfPaused(); // AUTO PLAY MUSIC when overlay opens
+}
+function closeMessage(){
+  messagePage.style.display = 'none';
+}
+
+/* HEARTS */
+function heart(){
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.innerHTML = '❤';
+  h.style.left = Math.random()*100+'vw';
+  h.style.fontSize = (14 + Math.random()*20)+'px';
+  h.style.animationDuration = (4 + Math.random()*3)+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(), 7000);
+}
+setInterval(heart, 500);
+</script>
+
+</body>
+</html>
